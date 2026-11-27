@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot name="balancer">
+
+  <!-- Gövde: kutu 0.05 x 0.15 x 0.20 m, m = 1.0 kg -->
+  <link name="body">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.005208" iyy="0.003542" izz="0.002083" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual><geometry><box size="0.05 0.15 0.20"/></geometry></visual>
+    <collision><geometry><box size="0.05 0.15 0.20"/></geometry></collision>
+  </link>
+
+  <!-- Sol tekerlek: r = 0.04 m, genişlik 0.02 m, m = 0.1 kg -->
+  <link name="wheel_l">
+    <inertial>
+      <origin rpy="1.5708 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.0000433" iyy="0.0000433" izz="0.00008" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.04" length="0.02"/></geometry></visual>
+    <collision><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.04" length="0.02"/></geometry></collision>
+  </link>
+  <joint name="joint_l" type="continuous">
+    <parent link="body"/><child link="wheel_l"/>
+    <origin xyz="0 0.10 -0.10"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- Sağ tekerlek -->
+  <link name="wheel_r">
+    <inertial>
+      <origin rpy="1.5708 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.0000433" iyy="0.0000433" izz="0.00008" ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+    <visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.04" length="0.02"/></geometry></visual>
+    <collision><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.04" length="0.02"/></geometry></collision>
+  </link>
+  <joint name="joint_r" type="continuous">
+    <parent link="body"/><child link="wheel_r"/>
+    <origin xyz="0 -0.10 -0.10"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+</robot>
