@@ -16,15 +16,16 @@ verification in PyBullet.
 - `A.csv, B.csv, Ka.csv, Kl.csv, Kl2.csv, L.csv` – model matrices and gains exported from MATLAB
   (`Ka`: pole placement, `Kl2`: LQR used in PyBullet, `L`: observer gain).
 - `pybullet_log.csv`, `pybullet_log_lqr.csv` – PyBullet simulation logs (pole placement and LQR).
-- `figure1.png` … `figure4.png`, `figure21.png`, `figure22.png`, `figure23.png` – figures used in the report.
+- `figure1.png` … `figure4.png`, `fig_21.png`, `figure22.png`, `figure23.png` – figures used in the report.
 
 ## Requirements
 - MATLAB with Symbolic Math Toolbox and Control System Toolbox
 - Python 3 with `pybullet` and `numpy` (`pip install pybullet numpy`)
 
 ## How to run
-1. Run `controlodevi.m` in MATLAB. It reproduces the design and exports the gains
-   (the exported CSV files are already included here).
+1. Run `controlodevi.m` in MATLAB to reproduce the design and results.
+   The gain files used by the PyBullet scripts (`A.csv`, `B.csv`, `Ka.csv`, `Kl.csv`, `Kl2.csv`, `L.csv`)
+   were exported from MATLAB with `writematrix` and are included in this repository.
 2. Keep all files in one folder and run `python pybullet_balance.py` (pole placement) or
    `python pybullet_balance_lqr.py` (LQR). The scripts write `pybullet_log.csv` / `pybullet_log_lqr.csv`.
 3. Run the comparison section of `controlodevi.m` and select the two log files when asked.
