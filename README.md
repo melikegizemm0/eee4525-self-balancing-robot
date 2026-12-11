@@ -32,3 +32,5 @@ verification in PyBullet.
 
 ## Report
 The report PDF is included as `EEE4525_report.pdf`.
+Observer test with noise and disturbance: noisy_observer_sim.m
+PyBullet logs are noise-free.
